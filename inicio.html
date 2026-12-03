@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · trasluz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="inicio.html">trasluz</a>
+    <nav>
+      <a href="inicio.html" aria-current="page">Inicio</a>
+      <a href="index.html">Archivo</a>
+      <a href="revista.html">Revista</a>
+    </nav>
+    <form class="buscar" action="index.html" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l4.5 4.5"/></svg>
+      <input name="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra">
+    </form>
+    <a class="cuenta" href="perfil.html" aria-label="Mi perfil"><svg viewBox="0 0 29 29" aria-hidden="true"><circle cx="14.5" cy="14.5" r="13.5461" stroke-width="1.90789"/><path d="M15.875 15.6511C15.875 15.6511 6.71639 18.7188 6.71639 25.4219" stroke-width="2.00875" stroke-linejoin="bevel"/><path d="M22.7641 25.427C22.7641 18.2023 13.6055 15.6562 13.6055 15.6562" stroke-width="2.00875" stroke-linejoin="bevel"/><circle cx="14.6891" cy="10.111" r="4.57895" stroke-width="1.90789"/></svg></a>
+  </header>
+
+  <main id="mesa" aria-label="Diez obras del archivo al azar">
+    <button class="flecha izq" id="anterior" aria-label="Obra anterior">
+      <svg class="flecha-icono" viewBox="0 0 32 17" aria-hidden="true"><g transform="matrix(-1 0 0 1 32 0)"><path d="M0 8.39063L31 8.39063" stroke-miterlimit="10"/><path d="M22.994 0.00284594C22.994 6.27822 30.9492 8.4897 30.9492 8.4897C30.9492 8.4897 22.994 11.1543 22.994 16.9766" stroke-linejoin="bevel"/></g></svg>
+    </button>
+
+    <div id="pila" aria-live="polite"></div>
+
+    <a id="datos" href="#">
+      <span class="fila"><span id="titulo"></span><span id="anio"></span></span>
+      <span id="autor"></span>
+      <span class="ver">ver ficha técnica →</span>
+    </a>
+
+    <button class="flecha der" id="siguiente" aria-label="Obra siguiente">
+      <svg class="flecha-icono" viewBox="0 0 32 17" aria-hidden="true"><path d="M0 8.39063L31 8.39063" stroke-miterlimit="10"/><path d="M22.994 0.00284594C22.994 6.27822 30.9492 8.4897 30.9492 8.4897C30.9492 8.4897 22.994 11.1543 22.994 16.9766" stroke-linejoin="bevel"/></svg>
+    </button>
+
+    <div class="acciones">
+      <button class="cuadrado" id="guardar" aria-label="Guardar en una colección" title="Guardar en una colección" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">
+        <svg class="icono-guardar" viewBox="0 0 19 23" aria-hidden="true"><path d="M0.999133 21.5464C7.02315 21.5464 9.14605 13.9099 9.14605 13.9099C9.14605 13.9099 11.7039 21.5464 17.293 21.5464L17.293 1L0.99914 1L0.999133 21.5464Z"/></svg>
+        <svg class="icono-guardar icono-guardado" viewBox="0 0 19 23" aria-hidden="true"><path d="M9.14605 13.9099C9.14605 13.9099 7.02315 21.5464 0.999133 21.5464L0.99914 0.999999L17.293 1L17.293 21.5464C11.7039 21.5464 9.14605 13.9099 9.14605 13.9099Z"/></svg>
+      </button>
+      <button class="cuadrado" id="remezclar" aria-label="Remezclar: elegir otras 10 obras" title="Remezclar">
+        <svg class="icono-relleno" viewBox="0 0 26 33" aria-hidden="true"><path d="M1.92773 11.3525C2.93345 15.0158 3.80476 17.3707 5.81055 19.6709C7.36269 21.4507 9.62724 23.2331 13.25 25.5029C12.4664 23.6232 12.0479 21.1569 13.4414 18.7432L15.1738 19.7432C14.1014 21.6006 14.5122 23.584 15.3291 25.2529C15.7322 26.0763 16.215 26.7773 16.5996 27.2744C16.7448 27.4621 16.8761 27.6179 16.9805 27.7393C17.0209 27.7626 17.0609 27.7871 17.1016 27.8105L17.0771 27.8516C17.1311 27.9124 17.1723 27.9594 17.2002 27.9893C17.2144 28.0045 17.2251 28.0158 17.2314 28.0225C17.2345 28.0257 17.2373 28.0283 17.2383 28.0293L17.2354 28.0322L16.3252 29.7051V29.708C16.3236 29.7077 16.32 29.7079 16.3154 29.707C16.3059 29.7052 16.2901 29.7021 16.2686 29.6982C16.2252 29.6904 16.158 29.6787 16.0703 29.665C15.8942 29.6377 15.635 29.6027 15.3154 29.5723C14.673 29.5111 13.7996 29.4715 12.8643 29.5537C10.9456 29.7225 9.03721 30.3712 8.06641 32.0527L6.33496 31.0527C7.80182 28.5121 10.5554 27.7482 12.6885 27.5605C12.7131 27.5584 12.7382 27.5567 12.7627 27.5547C8.73848 25.073 6.1218 23.0701 4.30371 20.9854C1.98952 18.3316 1.02371 15.6107 0 11.8818L1.92773 11.3525ZM16.7227 0.729492C15.6516 3.46088 13.0421 4.62777 10.9609 5.13184C10.9389 5.13718 10.9165 5.14128 10.8945 5.14648C15.2402 6.99816 18.1246 8.58707 20.2324 10.376C22.9169 12.6544 24.2786 15.2002 25.8477 18.7344L24.0205 19.5459C22.479 16.0737 21.2663 13.8753 18.9395 11.9004C17.1385 10.3718 14.6321 8.94729 10.709 7.24316C11.7667 8.98544 12.5521 11.3645 11.5332 13.9629L9.67188 13.2324C10.4548 11.2357 9.75224 9.33582 8.69531 7.80762C8.17393 7.05388 7.59219 6.43308 7.1377 5.99902C6.96133 5.8306 6.8046 5.69247 6.68164 5.58691C6.64074 5.57083 6.59973 5.55423 6.55859 5.53809L6.5752 5.49512C6.51483 5.44477 6.46788 5.40664 6.43652 5.38184C6.41997 5.36875 6.40761 5.3581 6.40039 5.35254C6.39718 5.3501 6.39475 5.3485 6.39355 5.34766L6.39551 5.34473L7.04492 3.55371L7.04395 3.55078H7.05469C7.06435 3.55117 7.08064 3.5521 7.10254 3.55273C7.14664 3.554 7.21495 3.55528 7.30371 3.55566C7.48184 3.55642 7.74316 3.55274 8.06348 3.53516C8.70785 3.49975 9.57761 3.40755 10.4902 3.18652C12.3621 2.73315 14.1514 1.80737 14.8604 0L16.7227 0.729492Z"/></svg>
+      </button>
+    </div>
+    <p id="posicion"></p>
+    <div id="guardar-panel" role="dialog" aria-labelledby="gp-titulo" hidden>
+      <div class="gp-cabeza">
+        <h2 id="gp-titulo">Guardar en…</h2>
+        <button type="button" class="gp-cerrar" id="gp-cerrar" aria-label="Cerrar"><svg class="icono-cruz" viewBox="0 0 20 18" aria-hidden="true"><path d="M0.00195306 15.9766C3.1159 15.9764 5.2835 14.0147 6.7334 11.8584C7.4064 10.8575 7.89666 9.84959 8.22949 9.05859C7.85613 8.24765 7.30276 7.18718 6.56445 6.13379C5.02841 3.94223 2.85741 2 0.0166011 2L0.016601 6.1844e-07C3.84946 4.96607e-07 6.54255 2.61765 8.20215 4.98535C8.81546 5.8604 9.30936 6.7328 9.69043 7.48633C10.039 6.7355 10.498 5.87055 11.082 5.00195C12.6978 2.599 15.3937 0.000120293 19.4727 0L19.4727 2C16.3587 2.00012 14.1911 3.9619 12.7412 6.11816C12.0681 7.1193 11.5789 8.12788 11.2461 8.91895C11.6194 9.72974 12.1722 10.7899 12.9102 11.8428C14.4462 14.0343 16.6172 15.9766 19.458 15.9766L19.458 17.9766C15.6251 17.9766 12.9321 15.3589 11.2725 12.9912C10.6591 12.1162 10.1652 11.2438 9.78418 10.4902C9.43565 11.2411 8.97664 12.106 8.39258 12.9746C6.77678 15.3776 4.08086 17.9764 0.00195312 17.9766L0.00195306 15.9766Z"/></svg></button>
+      </div>
+      <ul id="gp-lista"></ul>
+      <form id="gp-nueva" autocomplete="off">
+        <input id="gp-nombre" type="text" maxlength="60" placeholder="Nueva colección…" aria-label="Nombre de la nueva colección">
+        <button type="submit" class="gp-crear">Crear</button>
+      </form>
+    </div>
+    <p id="aviso" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="data/obras.js"></script>
+  <script src="data/colecciones.js"></script>
+  <script src="fechas.js"></script>
+  <script src="guardado.js"></script>
+  <script src="inicio.js"></script>
+</body>
+</html>

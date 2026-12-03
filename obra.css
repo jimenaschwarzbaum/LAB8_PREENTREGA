@@ -1,0 +1,157 @@
+:root {
+  --fondo: #e8e4d6;
+  --panel: #fbe89a;
+  --tarjeta: #fafae3;
+  --tinta: #111;
+  --gris: #6f6f6f;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+  --margen: 105px;     /* guía izquierda */
+  --ancho-ficha: 420px;
+  --margen-der: 111px; /* guía derecha */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+/* ---------- cuerpo ---------- */
+main {
+  display: grid;
+  grid-template-columns: 1fr var(--ancho-ficha);
+  column-gap: 77px;
+  padding-right: var(--margen-der);
+  min-height: calc(100vh - 80px);
+}
+
+.visor { position: relative; padding-top: 165px; padding-bottom: 60px; }
+/* flecha de regreso, alineada con la guía izquierda */
+.visor .volver { position: absolute; top: 96px; left: var(--margen); padding: 6px 0; }
+/* espacio disponible para la obra; el marco se ajusta a su proporción y se centra */
+.area {
+  height: min(643px, 62vh);
+  display: flex; align-items: center; justify-content: center;
+  padding-left: var(--margen);
+}
+.area.completa { padding-left: 0; justify-content: flex-start; }
+.marco {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  cursor: default;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.marco.lista { opacity: 1; }
+.marco.sin-imagen {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  border: 1px dashed rgba(0, 0, 0, .25);
+  font: 13px var(--mono); color: var(--gris);
+}
+.marco.sin-imagen::after { content: attr(data-inv); }
+.marco.zoom { cursor: grab; }
+.marco.arrastrando { cursor: grabbing; }
+.marco img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  transform-origin: 0 0;
+  transition: transform .25s ease;
+  user-select: none;
+}
+.marco.arrastrando img { transition: none; }
+
+.controles { display: flex; gap: 15px; margin: 72px 0 0 var(--margen); }
+.controles button {
+  width: 56px; height: 56px;
+  background: var(--panel);
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+  display: grid; place-items: center;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .15);
+}
+.controles button:disabled { opacity: .45; cursor: default; }
+.controles svg { width: 34px; height: 34px; fill: none; stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- ficha ---------- */
+.ficha {
+  margin-top: 57px;
+  background: var(--panel);
+  border: 1px solid var(--tinta);
+  border-bottom: 0;
+  padding: 38px 35px 60px;
+  font-family: var(--mono);
+  position: relative;
+}
+.ficha h1 { font: 500 30px/1.15 var(--mono); margin: 0 0 6px; letter-spacing: .02em; }
+.firma {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-size: 15px; letter-spacing: .03em; text-transform: uppercase;
+  padding-right: 28px;
+}
+.descripcion { font-size: 15.5px; line-height: 1.4; margin: 40px 0 0; padding-right: 20px; }
+.datos {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px 18px;
+  margin: 58px 0 0; font-size: 15.5px;
+}
+.datos dt { font-weight: 400; }
+.datos dd { margin: 0; font-weight: 600; }
+
+.bloque { margin-top: 64px; }
+.bloque + .bloque { margin-top: 40px; }
+.bloque-titulo { display: flex; justify-content: space-between; align-items: center; }
+.bloque h2 { font: 600 15.5px var(--mono); margin: 0; }
+.flecha { background: none; border: 0; padding: 4px; cursor: pointer; margin-right: -6px; }
+.flecha svg { width: 28px; height: 15px; fill: none; stroke: var(--tinta); stroke-width: 2; display: block; transition: transform .2s; }
+.flecha[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+/* la cronología se sale de la ficha hasta el borde de la ventana, como en el modelo */
+.cronologia {
+  list-style: none; margin: 16px calc(-1 * var(--margen-der) - 36px) 0 0; padding: 0 0 4px;
+  display: flex; gap: 19px;
+  overflow-x: auto; scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.cronologia::-webkit-scrollbar { display: none; }
+.cronologia li {
+  flex: none;
+  width: 152px; height: 155px;
+  background: var(--tarjeta);
+  border: 1px solid var(--tinta);
+  padding: 25px 14px 12px 18px;
+  overflow: hidden;
+}
+.cronologia .anio { display: block; font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+.cronologia .texto {
+  font-size: 10.5px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.voces { font-size: 13px; margin: 14px 0 0; color: #333; }
+
+.no-encontrada { grid-column: 1 / -1; padding: 120px var(--margen); font-family: var(--mono); }
+.no-encontrada a { color: var(--tinta); }
+
+/* ---------- pantallas chicas ---------- */
+@media (max-width: 1100px) {
+  :root { --margen: 40px; --margen-der: 40px; --ancho-ficha: 380px; }
+  main { column-gap: 40px; }
+}
+@media (max-width: 820px) {
+  main { grid-template-columns: 1fr; padding-right: 0; }
+  .visor { padding: 16px 0 0; }
+  .visor .volver { position: static; display: inline-block; margin: 0 0 12px 16px; }
+  .area { height: 56vh; padding: 0 16px; }
+  .area.completa { padding: 0; }
+  .controles { margin: 16px 0 0 16px; }
+  .ficha { margin: 24px 16px 0; padding: 26px 20px 40px; }
+  .cronologia { margin-right: -20px; }
+}

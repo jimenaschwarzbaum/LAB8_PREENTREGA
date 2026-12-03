@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil · trasluz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="inicio.html">trasluz</a>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="index.html">Archivo</a>
+      <a href="revista.html">Revista</a>
+    </nav>
+    <form class="buscar" action="index.html" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l4.5 4.5"/></svg>
+      <input name="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra">
+    </form>
+    <a class="cuenta" href="perfil.html" aria-label="Mi perfil" aria-current="page"><svg viewBox="0 0 29 29" aria-hidden="true"><circle cx="14.5" cy="14.5" r="13.5461" stroke-width="1.90789"/><path d="M15.875 15.6511C15.875 15.6511 6.71639 18.7188 6.71639 25.4219" stroke-width="2.00875" stroke-linejoin="bevel"/><path d="M22.7641 25.427C22.7641 18.2023 13.6055 15.6562 13.6055 15.6562" stroke-width="2.00875" stroke-linejoin="bevel"/><circle cx="14.6891" cy="10.111" r="4.57895" stroke-width="1.90789"/></svg></a>
+  </header>
+
+  <main>
+    <section class="usuario">
+      <span class="avatar" aria-hidden="true"><svg viewBox="0 0 29 29" aria-hidden="true"><circle cx="14.5" cy="14.5" r="13.5461" stroke-width="1.90789"/><path d="M15.875 15.6511C15.875 15.6511 6.71639 18.7188 6.71639 25.4219" stroke-width="2.00875" stroke-linejoin="bevel"/><path d="M22.7641 25.427C22.7641 18.2023 13.6055 15.6562 13.6055 15.6562" stroke-width="2.00875" stroke-linejoin="bevel"/><circle cx="14.6891" cy="10.111" r="4.57895" stroke-width="1.90789"/></svg></span>
+      <div>
+        <h1 id="nombre"></h1>
+        <p class="alias" id="alias"></p>
+        <p class="bio" id="bio"></p>
+        <p class="cifras" id="cifras"></p>
+      </div>
+    </section>
+
+    <h2 class="titulo-colecciones">Colecciones</h2>
+    <ul class="pestanas" id="pestanas"></ul>
+  </main>
+
+  <script src="data/obras.js"></script>
+  <script src="data/colecciones.js"></script>
+  <script src="fechas.js"></script>
+  <script src="guardado.js"></script>
+  <script src="perfil.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revista · trasluz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="numero.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="inicio.html">trasluz</a>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="index.html">Archivo</a>
+      <a href="revista.html" aria-current="page">Revista</a>
+    </nav>
+    <form class="buscar" action="index.html" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l4.5 4.5"/></svg>
+      <input name="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra">
+    </form>
+    <a class="cuenta" href="perfil.html" aria-label="Mi perfil"><svg viewBox="0 0 29 29" aria-hidden="true"><circle cx="14.5" cy="14.5" r="13.5461" stroke-width="1.90789"/><path d="M15.875 15.6511C15.875 15.6511 6.71639 18.7188 6.71639 25.4219" stroke-width="2.00875" stroke-linejoin="bevel"/><path d="M22.7641 25.427C22.7641 18.2023 13.6055 15.6562 13.6055 15.6562" stroke-width="2.00875" stroke-linejoin="bevel"/><circle cx="14.6891" cy="10.111" r="4.57895" stroke-width="1.90789"/></svg></a>
+  </header>
+
+  <main>
+    <div class="cabeza">
+      <a class="volver" href="revista.html" aria-label="Volver">
+        <svg class="icono-volver" viewBox="0 0 31 18" aria-hidden="true"><path d="M30.2734 16.6166C21.2734 8.58594 16.7734 8.58931 0.273438 8.58594" stroke-miterlimit="10"/><path d="M8.27549 16.9737C8.27549 10.6983 0.320312 8.48687 0.320312 8.48687C0.320312 8.48687 8.27549 5.82229 8.27549 4.42596e-07" stroke-linejoin="bevel"/></svg>
+      </a>
+      <div>
+        <h1><span id="numero"></span><span id="fecha"></span></h1>
+        <p id="paginas"></p>
+      </div>
+    </div>
+
+    <div class="lector">
+      <button class="flecha" id="anterior" aria-label="Página anterior">
+        <svg class="flecha-icono" viewBox="0 0 32 17" aria-hidden="true"><g transform="matrix(-1 0 0 1 32 0)"><path d="M0 8.39063L31 8.39063" stroke-miterlimit="10"/><path d="M22.994 0.00284594C22.994 6.27822 30.9492 8.4897 30.9492 8.4897C30.9492 8.4897 22.994 11.1543 22.994 16.9766" stroke-linejoin="bevel"/></g></svg>
+      </button>
+      <div id="libro" aria-label="Páginas de la revista"></div>
+      <button class="flecha" id="siguiente" aria-label="Página siguiente">
+        <svg class="flecha-icono" viewBox="0 0 32 17" aria-hidden="true"><path d="M0 8.39063L31 8.39063" stroke-miterlimit="10"/><path d="M22.994 0.00284594C22.994 6.27822 30.9492 8.4897 30.9492 8.4897C30.9492 8.4897 22.994 11.1543 22.994 16.9766" stroke-linejoin="bevel"/></svg>
+      </button>
+    </div>
+
+    <div class="pie">
+      <button id="lupa" aria-label="Ver páginas ampliadas">
+        <svg viewBox="0 0 32 32"><circle cx="14" cy="13" r="8.5"/><path d="M20.2 19.5l6.3 7.5"/></svg>
+      </button>
+      <span id="posicion"></span>
+    </div>
+  </main>
+
+  <div id="ampliado" role="dialog" aria-label="Páginas ampliadas" hidden>
+    <button id="cerrar" aria-label="Cerrar"><svg class="icono-cruz" viewBox="0 0 20 18" aria-hidden="true"><path d="M0.00195306 15.9766C3.1159 15.9764 5.2835 14.0147 6.7334 11.8584C7.4064 10.8575 7.89666 9.84959 8.22949 9.05859C7.85613 8.24765 7.30276 7.18718 6.56445 6.13379C5.02841 3.94223 2.85741 2 0.0166011 2L0.016601 6.1844e-07C3.84946 4.96607e-07 6.54255 2.61765 8.20215 4.98535C8.81546 5.8604 9.30936 6.7328 9.69043 7.48633C10.039 6.7355 10.498 5.87055 11.082 5.00195C12.6978 2.599 15.3937 0.000120293 19.4727 0L19.4727 2C16.3587 2.00012 14.1911 3.9619 12.7412 6.11816C12.0681 7.1193 11.5789 8.12788 11.2461 8.91895C11.6194 9.72974 12.1722 10.7899 12.9102 11.8428C14.4462 14.0343 16.6172 15.9766 19.458 15.9766L19.458 17.9766C15.6251 17.9766 12.9321 15.3589 11.2725 12.9912C10.6591 12.1162 10.1652 11.2438 9.78418 10.4902C9.43565 11.2411 8.97664 12.106 8.39258 12.9746C6.77678 15.3776 4.08086 17.9764 0.00195312 17.9766L0.00195306 15.9766Z"/></svg></button>
+    <div id="ampliado-paginas"></div>
+  </div>
+
+  <script src="vendor/jquery-1.12.4.min.js"></script>
+  <script src="vendor/turn.min.js"></script>
+  <script src="data/revistas.js"></script>
+  <script src="volver.js"></script>
+  <script src="numero.js"></script>
+</body>
+</html>
